@@ -1,0 +1,22 @@
+# Local hooks: the same checks as mock/README.md "Checks", with the versions pinned in mock/uv.lock.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: ruff format --check (mock)
+        entry: uv run --directory mock ruff format --check .
+        language: system
+        files: ^mock/.*\.py$
+        pass_filenames: false
+      - id: ruff-check
+        name: ruff check (mock)
+        entry: uv run --directory mock ruff check .
+        language: system
+        files: ^mock/.*\.py$
+        pass_filenames: false
+      - id: pyright
+        name: pyright (mock)
+        entry: uv run --directory mock pyright
+        language: system
+        files: ^mock/.*\.py$|^mock/pyproject\.toml$|^pyrightconfig\.json$
+        pass_filenames: false

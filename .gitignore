@@ -1,0 +1,5 @@
+.claude/handoffs/
+.claude/settings.local.json
+.agents/worktrees/
+prep/
+.DS_Store

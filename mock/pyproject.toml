@@ -1,0 +1,62 @@
+[project]
+name = "blotato-mock"
+version = "0.1.0"
+description = "Small runnable mock of the comment-to-DM automation design"
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]>=3.2"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "pyright>=1.1.390"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+# ---------------------------------------------------------------- ruff
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "RET", "PT", "PL", "RUF", "TC", "ARG", "ERA",
+  "PERF", "S", "BLE", "TRY", "FBT", "DTZ", "T20", "PIE", "ISC", "Q", "PTH",
+]
+ignore = [
+  "TRY003",   # messages name the bad value; one exception class per message adds nothing here
+  "ISC001",   # conflicts with the formatter
+  "PLR0911",  # a policy table as early returns reads better than one exit point
+]
+
+[tool.ruff.lint.pylint]
+max-args = 6  # a repository write takes the row identity, the values and `now`
+
+[tool.ruff.lint.flake8-type-checking]
+# Dataclass annotations are read at runtime (ClassVar detection); keep those imports real.
+runtime-evaluated-decorators = ["dataclasses.dataclass"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+  "S101",     # pytest uses assert
+  "PLR2004",  # expected counts in a test are the spec, not magic numbers
+  "FBT001",   # pytest.mark.parametrize passes booleans by name
+]
+"demo.py" = ["T201"]          # a script that prints a timeline
+"step_through.py" = ["T201"]  # a debugger walk-through that prints tables
+
+# ---------------------------------------------------------------- pyright
+
+[tool.pyright]
+include = ["blotato_mock", "tests", "demo.py", "step_through.py"]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["."]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+# The pure core and the ports are the design; check them hardest.
+strict = ["blotato_mock/domain", "blotato_mock/ports.py"]
+reportUnnecessaryTypeIgnoreComment = "error"

@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Mock: step through pricing story",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/mock/step_through.py",
+      "cwd": "${workspaceFolder}/mock",
+      "python": "${workspaceFolder}/mock/.venv/bin/python",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Mock: demo timeline",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/mock/demo.py",
+      "cwd": "${workspaceFolder}/mock",
+      "python": "${workspaceFolder}/mock/.venv/bin/python",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Mock: debug one test (-k)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-q", "-s", "-k", "${input:testName}"],
+      "cwd": "${workspaceFolder}/mock",
+      "python": "${workspaceFolder}/mock/.venv/bin/python",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "inputs": [
+    {
+      "id": "testName",
+      "type": "promptString",
+      "description": "pytest -k expression, e.g. ambiguous or flurry",
+      "default": "happy_path"
+    }
+  ]
+}
